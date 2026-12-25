@@ -1,15 +1,15 @@
 package core.basesyntax.service;
 
-import core.basesyntax.Exception.RegistrationException;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
 import core.basesyntax.dao.StorageDao;
 import core.basesyntax.dao.StorageDaoImpl;
 import core.basesyntax.db.Storage;
+import core.basesyntax.exception.RegistrationException;
 import core.basesyntax.model.User;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class RegistrationServiceImplTest {
 
@@ -31,74 +31,91 @@ class RegistrationServiceImplTest {
     @Test
     void register_duplicateLogin_notOk() {
         storage.add(user);
-        assertThrows(RegistrationException.class, () -> registrationService.register(user), "This login already exists,");
+        assertThrows(RegistrationException.class,
+                () -> registrationService.register(user),
+                "This login already exists,");
     }
 
     @Test
     void register_underAge_notOk() {
         user.setAge(17);
-        assertThrows(RegistrationException.class, () -> registrationService.register(user), "Should reject underage user");
+        assertThrows(RegistrationException.class,
+                () -> registrationService.register(user),
+                "Should reject underage user");
     }
 
     @Test
     void register_loginLengthThree_notOk() {
         user.setLogin("Max");
-        assertThrows(RegistrationException.class, () -> registrationService.register(user), "Should reject a user with a short login");
+        assertThrows(RegistrationException.class,
+                () -> registrationService.register(user),
+                "Should reject a user with a short login");
     }
 
     @Test
     void register_loginLengthFive_notOk() {
         user.setLogin("David");
-        assertThrows(RegistrationException.class, () -> registrationService.register(user), "Should reject a user with a short login");
+        assertThrows(RegistrationException.class,
+                () -> registrationService.register(user),
+                "Should reject a user with a short login");
     }
 
     @Test
     void register_passwordLengthThree_notOk() {
         user.setPassword("123");
-        assertThrows(RegistrationException.class, () -> registrationService.register(user), "Should reject a user with a short password");
-
+        assertThrows(RegistrationException.class,
+                () -> registrationService.register(user),
+                "Should reject a user with a short password");
     }
 
     @Test
     void register_passwordLengthFive_notOk() {
         user.setPassword("12345");
-        assertThrows(RegistrationException.class, () -> registrationService.register(user), "Should reject a user with a short password");
+        assertThrows(RegistrationException.class,
+                () -> registrationService.register(user),
+                "Should reject a user with a short password");
     }
 
     @Test
     void register_nullPassword_notOk() {
         user.setPassword(null);
-        assertThrows(RegistrationException.class, () -> registrationService.register(user));
+        assertThrows(RegistrationException.class,
+                () -> registrationService.register(user));
     }
 
     @Test
     void register_emptyPassword_notOk() {
         user.setPassword("");
-        assertThrows(RegistrationException.class, () -> registrationService.register(user));
+        assertThrows(RegistrationException.class,
+                () -> registrationService.register(user));
     }
 
     @Test
     void register_nullLogin_notOk() {
         user.setLogin(null);
-        assertThrows(RegistrationException.class, () -> registrationService.register(user));
+        assertThrows(RegistrationException.class,
+                () -> registrationService.register(user));
     }
 
     @Test
     void register_emptyLogin_notOk() {
         user.setLogin("");
-        assertThrows(RegistrationException.class, () -> registrationService.register(user));
+        assertThrows(RegistrationException.class,
+                () -> registrationService.register(user));
     }
 
     @Test
     void register_nullAge_notOk() {
         user.setAge(null);
-        assertThrows(RegistrationException.class, () -> registrationService.register(user));
+        assertThrows(RegistrationException.class,
+                () -> registrationService.register(user));
     }
 
     @Test
     void register_negativeAge_notOk() {
         user.setAge(-1);
-        assertThrows(RegistrationException.class, () -> registrationService.register(user));
+        assertThrows(RegistrationException.class,
+                () -> registrationService.register(user));
     }
 
     @Test

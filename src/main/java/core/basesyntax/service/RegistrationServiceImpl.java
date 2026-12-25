@@ -1,14 +1,16 @@
 package core.basesyntax.service;
 
-import core.basesyntax.Exception.RegistrationException;
 import core.basesyntax.dao.StorageDao;
 import core.basesyntax.dao.StorageDaoImpl;
+import core.basesyntax.exception.RegistrationException;
 import core.basesyntax.model.User;
 
 public class RegistrationServiceImpl implements RegistrationService {
-    private final StorageDao storageDao = new StorageDaoImpl();
     private static final int MINIMUM_CHARACTERS = 6;
     private static final int MIN_AGE = 18;
+
+    private final StorageDao storageDao = new StorageDaoImpl();
+
     @Override
     public User register(User user) {
         if (user == null) {
@@ -33,14 +35,13 @@ public class RegistrationServiceImpl implements RegistrationService {
         }
 
         if (user.getAge() < MIN_AGE) {
-            throw new RegistrationException("Not valid age: " + user.getAge() + ". Min allowed age is " + MIN_AGE);
+            throw new RegistrationException("Not valid age: "
+                    + user.getAge() + ". Min allowed age is " + MIN_AGE);
         }
 
         if (storageDao.get(user.getLogin()) != null) {
             throw new RegistrationException("This login already exists.");
         }
-
-
         return storageDao.add(user);
     }
 }
