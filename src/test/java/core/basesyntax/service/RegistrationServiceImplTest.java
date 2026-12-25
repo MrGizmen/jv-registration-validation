@@ -13,6 +13,22 @@ import org.junit.jupiter.api.Test;
 
 class RegistrationServiceImplTest {
 
+    private static final int VALID_AGE = 19;
+    private static final int MIN_AGE = 18;
+    private static final int UNDERAGE = 17;
+    private static final String VALID_LOGIN = "Jackson";
+    private static final String VALID_PASSWORD = "Password";
+    private static final int NEGATIVE_AGE = -1;
+    private static final String LOGIN_LENGTH_THREE = "Max";
+    private static final String LOGIN_LENGTH_FIVE = "David";
+    private static final String MIN_LENGTH_LOGIN = "Bogdan";
+    private static final String LONG_LOGIN = "Maximus";
+    private static final String PASSWORD_LENGTH_THREE = "123";
+    private static final String PASSWORD_LENGTH_FIVE = "12345";
+    private static final String MIN_LENGTH_PASSWORD = "123456";
+    private static final String LONG_PASSWORD = "12345678";
+    private static final String EMPTY_STRING = "";
+
     private User user;
     private StorageDao storage;
     private RegistrationService registrationService;
@@ -21,9 +37,9 @@ class RegistrationServiceImplTest {
     void setUp() {
         Storage.people.clear();
         user = new User();
-        user.setAge(19);
-        user.setLogin("Jackson");
-        user.setPassword("Password1");
+        user.setAge(VALID_AGE);
+        user.setLogin(VALID_LOGIN);
+        user.setPassword(VALID_PASSWORD);
         storage = new StorageDaoImpl();
         registrationService = new RegistrationServiceImpl();
     }
@@ -38,7 +54,7 @@ class RegistrationServiceImplTest {
 
     @Test
     void register_underAge_notOk() {
-        user.setAge(17);
+        user.setAge(UNDERAGE);
         assertThrows(RegistrationException.class,
                 () -> registrationService.register(user),
                 "Should reject underage user");
@@ -46,7 +62,7 @@ class RegistrationServiceImplTest {
 
     @Test
     void register_loginLengthThree_notOk() {
-        user.setLogin("Max");
+        user.setLogin(LOGIN_LENGTH_THREE);
         assertThrows(RegistrationException.class,
                 () -> registrationService.register(user),
                 "Should reject a user with a short login");
@@ -54,7 +70,7 @@ class RegistrationServiceImplTest {
 
     @Test
     void register_loginLengthFive_notOk() {
-        user.setLogin("David");
+        user.setLogin(LOGIN_LENGTH_FIVE);
         assertThrows(RegistrationException.class,
                 () -> registrationService.register(user),
                 "Should reject a user with a short login");
@@ -62,7 +78,7 @@ class RegistrationServiceImplTest {
 
     @Test
     void register_passwordLengthThree_notOk() {
-        user.setPassword("123");
+        user.setPassword(PASSWORD_LENGTH_THREE);
         assertThrows(RegistrationException.class,
                 () -> registrationService.register(user),
                 "Should reject a user with a short password");
@@ -70,7 +86,7 @@ class RegistrationServiceImplTest {
 
     @Test
     void register_passwordLengthFive_notOk() {
-        user.setPassword("12345");
+        user.setPassword(PASSWORD_LENGTH_FIVE);
         assertThrows(RegistrationException.class,
                 () -> registrationService.register(user),
                 "Should reject a user with a short password");
@@ -85,7 +101,7 @@ class RegistrationServiceImplTest {
 
     @Test
     void register_emptyPassword_notOk() {
-        user.setPassword("");
+        user.setPassword(EMPTY_STRING);
         assertThrows(RegistrationException.class,
                 () -> registrationService.register(user));
     }
@@ -99,7 +115,7 @@ class RegistrationServiceImplTest {
 
     @Test
     void register_emptyLogin_notOk() {
-        user.setLogin("");
+        user.setLogin(EMPTY_STRING);
         assertThrows(RegistrationException.class,
                 () -> registrationService.register(user));
     }
@@ -113,7 +129,7 @@ class RegistrationServiceImplTest {
 
     @Test
     void register_negativeAge_notOk() {
-        user.setAge(-1);
+        user.setAge(NEGATIVE_AGE);
         assertThrows(RegistrationException.class,
                 () -> registrationService.register(user));
     }
@@ -126,7 +142,7 @@ class RegistrationServiceImplTest {
 
     @Test
     void register_minAge_ok() {
-        user.setAge(18);
+        user.setAge(MIN_AGE);
 
         User actual = registrationService.register(user);
 
@@ -136,7 +152,7 @@ class RegistrationServiceImplTest {
 
     @Test
     void register_aboveMinAge_ok() {
-        user.setAge(19);
+        user.setAge(VALID_AGE);
 
         User actual = registrationService.register(user);
 
@@ -146,7 +162,7 @@ class RegistrationServiceImplTest {
 
     @Test
     void register_minLoginLength_ok() {
-        user.setLogin("Bogdan");
+        user.setLogin(MIN_LENGTH_LOGIN);
 
         User actual = registrationService.register(user);
 
@@ -156,7 +172,7 @@ class RegistrationServiceImplTest {
 
     @Test
     void register_longLogin_ok() {
-        user.setLogin("Maximus");
+        user.setLogin(LONG_LOGIN);
 
         User actual = registrationService.register(user);
 
@@ -166,7 +182,7 @@ class RegistrationServiceImplTest {
 
     @Test
     void register_minPasswordLength_ok() {
-        user.setPassword("123456");
+        user.setPassword(MIN_LENGTH_PASSWORD);
 
         User actual = registrationService.register(user);
 
@@ -176,7 +192,7 @@ class RegistrationServiceImplTest {
 
     @Test
     void register_longPassword_ok() {
-        user.setPassword("1234567");
+        user.setPassword(LONG_PASSWORD);
 
         User actual = registrationService.register(user);
 
@@ -186,9 +202,9 @@ class RegistrationServiceImplTest {
 
     @Test
     void register_uniqueLogin_ok() {
-        user.setLogin("Bogdan");
+        user.setLogin(MIN_LENGTH_LOGIN);
         User existUser = new User();
-        existUser.setLogin("Jackson");
+        existUser.setLogin(VALID_LOGIN);
         storage.add(existUser);
 
         User actual = registrationService.register(user);
